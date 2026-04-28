@@ -1,0 +1,113 @@
+.page { min-height: calc(100vh - 64px); }
+
+.hero {
+  padding: 80px 24px 60px;
+  background: linear-gradient(160deg, #faf7f2 0%, #f0ebe2 60%, #e8e0d4 100%);
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid var(--cream-border);
+}
+.heroInner { max-width: 640px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+.heroEyebrow {
+  font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold-dark); margin-bottom: 16px;
+}
+.heroTitle {
+  font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 700; line-height: 1.15; color: var(--ink); margin-bottom: 16px;
+}
+.heroTitle em { color: var(--gold-dark); font-style: italic; }
+.heroSub { font-size: 1.05rem; color: var(--ink-muted); margin-bottom: 36px; }
+
+.heroSearch {
+  display: flex; align-items: center;
+  background: white; border: 1.5px solid var(--cream-border);
+  border-radius: 50px; padding: 6px 6px 6px 20px;
+  box-shadow: var(--shadow); margin-bottom: 20px;
+  transition: var(--transition);
+}
+.heroSearch:focus-within { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,76,.12), var(--shadow); }
+.heroSearchIcon { color: var(--ink-muted); flex-shrink: 0; }
+.heroInput { flex: 1; padding: 6px 12px; font-size: 1rem; color: var(--ink); background: none; }
+.heroInput::placeholder { color: var(--ink-muted); }
+.heroBtn {
+  padding: 10px 24px; background: var(--ink); color: var(--cream);
+  border-radius: 40px; font-weight: 600; font-size: .9rem; transition: var(--transition);
+}
+.heroBtn:hover { background: var(--gold-dark); }
+
+.heroCategories { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.heroCat {
+  padding: 6px 14px; border-radius: 20px;
+  background: white; border: 1px solid var(--cream-border);
+  font-size: .82rem; color: var(--ink-soft); transition: var(--transition);
+}
+.heroCat:hover { border-color: var(--gold); color: var(--gold-dark); background: rgba(201,168,76,.06); }
+
+.heroDecor {
+  position: absolute; inset: 0; pointer-events: none;
+  display: flex; align-items: center; justify-content: space-around;
+  opacity: .07;
+}
+.heroEmoji {
+  font-size: 5rem;
+  animation: fadeIn 1s ease both;
+}
+
+/* search bar sticky */
+.searchBar {
+  background: white; border-bottom: 1px solid var(--cream-border);
+  padding: 12px 24px; position: sticky; top: 64px; z-index: 50;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.inlineSearch { display: flex; align-items: center; gap: 8px; max-width: 400px; }
+.inlineIcon { color: var(--ink-muted); flex-shrink: 0; }
+.inlineInput {
+  flex: 1; padding: 8px 0; font-size: .9rem; color: var(--ink);
+  border-bottom: 1.5px solid var(--cream-border); background: none; transition: var(--transition);
+}
+.inlineInput:focus { border-color: var(--gold); }
+
+.catPills { display: flex; flex-wrap: wrap; gap: 6px; }
+.catPill {
+  padding: 5px 12px; border-radius: 20px; font-size: .78rem;
+  background: var(--cream-dark); border: 1px solid var(--cream-border);
+  color: var(--ink-soft); transition: var(--transition);
+}
+.catPill:hover, .catPill.activeCat { background: var(--ink); color: white; border-color: var(--ink); }
+
+.content { max-width: 1280px; margin: 0 auto; padding: 40px 24px 80px; }
+
+.sectionHead { display: flex; flex-direction: column; gap: 6px; margin-bottom: 28px; }
+.sectionLabel {
+  display: flex; align-items: center; gap: 6px;
+  font-size: .8rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--gold-dark);
+}
+.sectionTitle { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; }
+.sectionCount { font-size: .85rem; color: var(--ink-muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 20px;
+}
+.loadGrid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 20px;
+}
+.skeleton {
+  aspect-ratio: 2/3; border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--cream-dark) 25%, var(--cream-border) 50%, var(--cream-dark) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite ease-in-out;
+}
+
+.loadMore {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 40px auto 0; padding: 12px 32px;
+  border: 1.5px solid var(--cream-border); border-radius: 50px;
+  font-size: .9rem; font-weight: 500; color: var(--ink-soft);
+  background: white; transition: var(--transition);
+}
+.loadMore:hover { border-color: var(--gold); color: var(--gold-dark); }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
